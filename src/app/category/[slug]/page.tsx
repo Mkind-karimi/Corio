@@ -26,10 +26,28 @@ const categoryConfig = {
   },
 } as const;
 
+const subcategoryLabels: Record<string, string> = {
+  handbags: "کیف دستی",
+  keychains: "جاسوییچی",
+  "shoulder-bags": "کیف دوشی",
+  cardholders: "جاکارتی",
+  wallets: "کیف پول",
+  bookmarks: "بوک‌مارک",
+};
+
+function getQueryValue(
+  value: string | string[] | undefined
+): string {
+  return Array.isArray(value) ? value[0] ?? "" : value ?? "";
+}
+
 type CategorySlug = keyof typeof categoryConfig;
 
 type CategoryPageProps = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{
+    subcategory?: string | string[];
+  }>;
 };
 
 function isCategorySlug(slug: string): slug is CategorySlug {
@@ -61,9 +79,18 @@ export async function generateMetadata({
 
 export default async function CategoryPage({
   params,
+  searchParams,
 }: CategoryPageProps) {
   const { slug } = await params;
+const query = await searchParams;
+const requestedSubcategory = getQueryValue(query.subcategory);
 
+const selectedSubcategory = Object.prototype.hasOwnProperty.call(
+  subcategoryLabels,
+  requestedSubcategory
+)
+  ? requestedSubcategory
+  : "";
   if (!isCategorySlug(slug)) {
     notFound();
   }
@@ -71,8 +98,30 @@ export default async function CategoryPage({
   const category = categoryConfig[slug];
 
   const categoryProducts = products.filter(
-    (product) => product.category === slug
-  );
+  (product) =>
+    product.category === slug &&
+    (!selectedSubcategory ||
+      product.subcategory === selectedSubcategory)
+);
+
+const categoryDescriptor =
+  slug === "men"
+    ? "مردانه"
+    : slug === "women"
+      ? "زنانه"
+      : "چرمی";
+
+const subcategoryLabel = selectedSubcategory
+  ? subcategoryLabels[selectedSubcategory]
+  : null;
+
+const pageTitle = subcategoryLabel
+  ? `${subcategoryLabel} ${categoryDescriptor}`
+  : category.title;
+
+const pageDescription = subcategoryLabel
+  ? `مدل‌های ${pageTitle} از مجموعه محصولات چرمی Corio.`
+  : category.description;
 
   return (
     <>
@@ -80,7 +129,7 @@ export default async function CategoryPage({
 
       <main
         dir="rtl"
-        className="min-h-screen bg-[#E9D8C4] text-[#1A1A1C]"
+        className="min-h-screen  text-[#1A1A1C]"
       >
         <section className="mx-auto max-w-[1440px] px-6 py-8 sm:py-10 lg:px-10 lg:py-14">
           {/* Breadcrumb */}
@@ -110,11 +159,11 @@ export default async function CategoryPage({
               </p>
 
               <h1 className="text-2xl font-bold leading-relaxed sm:text-3xl lg:text-4xl">
-                {category.title}
+                {pageTitle}
               </h1>
 
               <p className="mt-3 max-w-2xl text-sm leading-7 text-black/60 sm:text-[15px]">
-                {category.description}
+                {pageDescription}
               </p>
             </div>
 

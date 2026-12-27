@@ -173,7 +173,7 @@ export default function ProductDetails({
               role="tabpanel"
               aria-labelledby="tab-specs"
               tabIndex={0}
-              className="min-h-[320px] outline-none sm:min-h-[360px]"
+              className="min-h-0 outline-none"
             >
               {details.specifications.length > 0 ? (
                 <div className="divide-y divide-black/5 border-y border-black/5">
@@ -217,7 +217,7 @@ export default function ProductDetails({
               role="tabpanel"
               aria-labelledby="tab-dimensions"
               tabIndex={0}
-              className="min-h-[320px] outline-none sm:min-h-[360px]"
+              className="min-h-0 outline-none"
             >
               {dimensions.length > 0 ? (
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -269,7 +269,7 @@ export default function ProductDetails({
               role="tabpanel"
               aria-labelledby="tab-care"
               tabIndex={0}
-              className="min-h-[320px] outline-none sm:min-h-[360px]"
+              className="min-h-0 outline-none"
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {careInstructions.map((instruction, index) => (
@@ -306,7 +306,7 @@ export default function ProductDetails({
               role="tabpanel"
               aria-labelledby="tab-shipping"
               tabIndex={0}
-              className="min-h-[320px] outline-none sm:min-h-[360px]"
+              className="min-h-0 outline-none"
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="border border-black/10 p-5 sm:p-6">

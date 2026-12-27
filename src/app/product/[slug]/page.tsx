@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { Product } from "@/types/product";
 
 
-import Image from "next/image";
+
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -29,20 +29,7 @@ const subcategoryLabels: Record<string, string> = {
   wallets: "کیف پول",
 };
 
-const reviews = [
-  {
-    id: 1,
-    text: "واقعاً ارزش خرید داره. چرمش طبیعی و جزئیات کار عالیه.",
-  },
-  {
-    id: 2,
-    text: "طراحی ساده و شیک داره، فضای داخلی خوبی داره و کیفیت دوختش قابل توجهه.",
-  },
-  {
-    id: 3,
-    text: "کیفیت چرم و دوخت عالیه. دقیقاً همون چیزی بود که انتظار داشتم.",
-  },
-];
+
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -112,17 +99,17 @@ export default async function ProductPage({
     <>
       <Header />
 
-      <main className="bg-[#E9D8C4] text-[#1A1A1C]">
+      <main className=" text-[#1A1A1C]">
 
         {/* =====================================================
             PRODUCT TOP SECTION
         ====================================================== */}
-        <section className="mx-auto max-w-[1440px] px-6 pb-8 pt-5 lg:px-10">
+       <section className="mx-auto max-w-[1440px] px-4 pb-8 pt-4 sm:px-6 sm:pt-5 lg:px-10">
 
           {/* Breadcrumb */}
-          <div
+         <div
             dir="rtl"
-            className="mb-6 flex items-center justify-end gap-2 text-xs text-black/55"
+            className="mb-5 flex flex-wrap items-center justify-start gap-x-2 gap-y-1 text-xs leading-6 text-[#6E5A49] sm:mb-6 sm:text-sm"
           >
            <Link href="/" className="transition hover:text-[#4A2E19]">
                   خانه
@@ -157,7 +144,7 @@ export default async function ProductPage({
           {/* Product Area */}
           <div
             dir="ltr"
-            className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-14"
+           className="mx-auto grid w-full max-w-[1150px] min-w-0 gap-7 sm:gap-9 xl:grid-cols-[minmax(0,680px)_minmax(320px,380px)] xl:items-center xl:justify-center xl:gap-12"
           >
 
              {/* GALLERY */}
@@ -171,53 +158,56 @@ export default async function ProductPage({
 
 
             {/* =================================================
-                PRODUCT INFORMATION
-            ================================================== */}
-            <div dir="rtl" className="flex flex-col justify-center">
-
-              <h1 className="text-3xl font-medium leading-[1.7] sm:text-4xl lg:text-[38px]">
+    PRODUCT INFORMATION
+================================================== */}
+          <div
+            dir="rtl"
+            className="mx-auto flex w-full max-w-[680px] min-w-0 flex-col justify-start pt-1 sm:pt-2 lg:pt-4 xl:mx-0 xl:max-w-none xl:self-stretch xl:justify-center xl:py-8"
+          >
+            {/* Product Name and Price */}
+            <div className="border-b border-[#D8C8B5] pb-5 sm:pb-6 xl:pb-7">
+              <h1 className="text-2xl font-medium leading-[1.55] text-[#1D1B1C] sm:text-3xl sm:leading-[1.6] lg:text-[32px]">
                 {product.name}
               </h1>
 
-              <p className="mt-5 text-2xl font-medium text-[#1A1A1C]">
-                  {finalPrice.toLocaleString("fa-IR")} تومان
+              <p className="mt-4 text-xl font-semibold text-[#1D1B1C] sm:mt-5 sm:text-2xl">
+                {finalPrice.toLocaleString("fa-IR")} تومان
               </p>
+            </div>
 
-
+            {/* Purchase Information */}
+            <div className="pt-5 sm:pt-6 xl:pt-7">
               {/* Stock */}
-              <div className="mt-6 flex items-center gap-2">
-
+              <div className="flex items-center gap-2">
                 <span
-                  className={`h-2.5 w-2.5 rounded-full ${
+                  className={`h-2.5 w-2.5 shrink-0 rounded-full ${
                     product.stock === "in-stock"
                       ? "bg-green-500"
                       : "bg-red-500"
                   }`}
                 />
 
-                <span className="text-sm">
+                <span className="text-sm text-[#59483A]">
                   {product.stock === "in-stock"
                     ? "موجود در انبار"
                     : "ناموجود"}
                 </span>
-
               </div>
 
+               {/* SKU */}
+               <p
+                 dir="ltr"
+                 className="mt-5 text-right text-xs text-black/65"
+               >
+                 SKU: {product.sku}
+               </p>
 
-              {/* SKU */}
-              <p
-                dir="ltr"
-                className="mt-6 text-left text-xs text-black/65 lg:text-right"
-              >
-                SKU: {product.sku}
-              </p>
-
-
-              {/* Add to cart */}
-                <AddToCartButton
-                  productSlug={product.slug}
-                  stock={product.stock}
-                />
+               {/* Add to Cart */}
+               <AddToCartButton
+                 productSlug={product.slug}
+                 stock={product.stock}
+               />
+             </div>
             </div>
 
           </div>
@@ -227,111 +217,44 @@ export default async function ProductPage({
          <ProductDetails product={product} />
          
 
-        {/* =====================================================
-            REVIEWS
-        ====================================================== */}
-        <section className="mx-auto max-w-[1440px] border-t border-black/10 px-6 py-7 lg:px-10">
+        
+         
+{/* REVIEWS */}
+<section className="mx-auto max-w-[1440px] border-t border-[#D8C8B5] px-6 py-10 sm:py-12 lg:px-10">
+  <div dir="rtl" className="mx-auto max-w-3xl py-4 text-center">
+    <h2 className="text-xl font-bold text-[#1D1B1C] sm:text-2xl">
+      نظرات مشتریان
+    </h2>
 
-          <div
-            dir="ltr"
-            className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14"
-          >
+    <span className="mx-auto mt-5 block h-px w-12 bg-[#4A2E19]/50" />
 
-            {/* Review Cards */}
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div className="mx-auto mt-7 flex h-14 w-14 items-center justify-center rounded-full border border-[#D8C8B5] text-[#4A2E19]">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="25"
+        height="25"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />
+      </svg>
+    </div>
 
-              {reviews.map((review) => (
-                <article
-                  key={review.id}
-                  dir="rtl"
-                  className="min-h-[170px] border border-black/10 p-5"
-                >
+    <p className="mt-5 text-base font-medium text-[#1D1B1C]">
+      هنوز نظری برای این محصول ثبت نشده است.
+    </p>
 
-                  {/* Stars */}
-                  <div
-                    dir="ltr"
-                    className="flex justify-end gap-0.5 text-[#4A2E19]"
-                  >
-                    <span>★</span>
-                    <span>★</span>
-                    <span>★</span>
-                    <span>★</span>
-                    <span>★</span>
-                  </div>
+    <p className="mt-2 text-sm leading-7 text-[#59483A]">
+      دیدگاه‌های مشتریان پس از ثبت و تأیید، در این بخش نمایش داده می‌شوند.
+    </p>
+  </div>
+</section>
 
-                  <p className="mt-6 text-xs leading-8 text-black/70">
-                    {review.text}
-                  </p>
-
-                  <div className="mt-5 flex items-center justify-between">
-
-                    <span className="text-xs text-black/50">
-                      - مشتری
-                    </span>
-
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full border border-black/10">
-
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="17"
-                        height="17"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                      >
-                        <circle cx="12" cy="8" r="3" />
-                        <path d="M5.5 20c.7-3.7 2.8-5.5 6.5-5.5s5.8 1.8 6.5 5.5" />
-                      </svg>
-
-                    </div>
-
-                  </div>
-
-                </article>
-              ))}
-
-            </div>
-
-
-            {/* Review Summary */}
-            <div dir="rtl" className="flex flex-col items-end justify-center">
-
-              <h2 className="text-2xl font-bold">
-                نظرات مشتریان
-              </h2>
-
-              <span className="mt-4 block h-px w-10 bg-[#4A2E19]/40" />
-
-              <div
-                dir="ltr"
-                className="mt-5 flex gap-1 text-2xl text-[#4A2E19]"
-              >
-                <span>★</span>
-                <span>★</span>
-                <span>★</span>
-                <span>★</span>
-                <span>★</span>
-              </div>
-
-              <span className="mt-4 block h-px w-10 bg-[#4A2E19]/40" />
-
-              <p className="mt-5 text-sm text-black/60">
-                این محصول هنوز نظری ندارد.
-              </p>
-
-              <button
-                type="button"
-                className="mt-7 flex h-11 w-full items-center justify-center bg-[#4A2E19] text-sm font-medium text-white transition hover:bg-[#382214]"
-              >
-                ثبت نظر
-              </button>
-
-            </div>
-
-          </div>
-
-        </section>
 
 
         {/* =====================================================

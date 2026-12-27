@@ -46,10 +46,10 @@ export default function BestSellers() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-5">
 
         {bestSellingProducts.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-          />
+         <ProductCard
+          key={product.id}
+          product={product}
+        />
         ))}
 
       </div>

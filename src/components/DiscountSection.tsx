@@ -29,7 +29,7 @@ export default function DiscountSection() {
         </div>
 
         <Link
-          href="/sale"
+          href="/shop?discounted=1"
           className="text-sm text-[#4A2E19] transition hover:opacity-70"
         >
           مشاهده همه ←
@@ -41,10 +41,10 @@ export default function DiscountSection() {
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-5">
 
         {discountedProducts.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-          />
+         <ProductCard
+          key={product.id}
+          product={product}
+        />
         ))}
 
       </div>

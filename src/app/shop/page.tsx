@@ -242,7 +242,7 @@ export default async function ShopPage({
 
       <main
         dir="rtl"
-        className="min-h-screen bg-[#E9D8C4] text-[#1A1A1C]"
+        className="min-h-screen  text-[#1A1A1C]"
       >
         <section className="mx-auto max-w-[1440px] px-6 py-8 sm:py-10 lg:px-10 lg:py-14">
           {/* Breadcrumb */}
